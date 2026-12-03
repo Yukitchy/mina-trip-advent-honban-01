@@ -32,14 +32,14 @@ body{background:var(--red);color:#fff}
 @media(max-width:860px){.wrap{display:block;padding:28px 18px 48px}.count{display:flex;align-items:end;gap:14px;margin-bottom:24px}.count .num{font-size:120px}.count .lab{font-size:28px;margin:0 0 8px}.count p{display:none}.front h2{font-size:30px}.back h2{font-size:30px}.deck{margin-top:32px}.row{grid-template-columns:repeat(9,1fr)}}
 </style></head><body>
 <div class=wrap>
- <section class=count><div class=num id=num></div><div class=lab>days<br>to Japan</div><p>Every morning there is a new card. Read the clue, do the mission together, then flip it.</p></section>
+ <section class=count><div class=num id=num></div><div class=lab><span id=dw>days</span><br>to Japan</div><p>Every morning there is a new card. Read the clue, do the mission together, then flip it.</p></section>
  <section class=stage><div class=card id=card></div></section>
  <section class=deck><h3 id=dh></h3><div class=row id=row></div></section>
 </div>
 <script src=./shared/data.js></script><script src=./shared/live.js></script>
 <script>
 function render(){const t=DOORS[Math.max(ADV.day,1)-1],o=ADV.day>0&&ADV.isOpen(t.n),c=document.getElementById('card');
- document.getElementById('num').textContent=ADV.daysLeft();
+ document.getElementById('num').textContent=ADV.daysLeft();document.getElementById('dw').textContent=ADV.daysLeft()===1?'day':'days';
  c.className='card'+(o?' flip':'');
  c.innerHTML=`<div class="face front"><em>Card ${t.n} of ${DOORS.length} · ${ADV.fmt(t.unlock)}</em><h2>“${t.hint}”</h2>
  <ol><li><b>1</b>Everyone makes one guess.</li><li><b>2</b>Find it on a map of Japan.</li><li><b>3</b>Closest guess picks dinner.</li></ol>${ADV.day?'<button id=flip>Flip the card</button>':`<button id=flip disabled>First card opens ${ADV.fmt(t.unlock)}</button>`}</div>
